@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ultimate Shootout</title>
+<style>
+body{
+    background:black;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    overflow:hidden;
+}
+.container{
+    display:flex;
+    justify-content:space-between;
+    padding:40px;
+}
+.player{
+    width:40%;
+}
+button{
+    padding:10px 20px;
+    margin:5px;
+    font-size:16px;
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    background:cyan;
+}
+button:hover{
+    background:yellow;
+}
+#result{
+    font-size:28px;
+    margin-top:20px;
+}
+#winner{
+    font-size:50px;
+    margin-top:20px;
+    color:gold;
+}
+.bullet{
+    position:absolute;
+    width:30px;
+    height:10px;
+    background:deepskyblue;
+    top:50%;
+    animation:shoot 0.7s linear forwards;
+}
+@keyframes shoot{
+    from{ left:5%; }
+    to{ left:95%; }
+}
+</style>
+</head>
+<body>
+
+<h1>Ultimate Shootout</h1>
+
+<div class="container">
+<div class="player">
+<h2>Player 1</h2>
+<p id="p1info"></p>
+<button onclick="choose(1,'shot')">Shot</button>
+<button onclick="choose(1,'laser')">Laser</button>
+<button onclick="choose(1,'mirror')">Mirror</button>
+</div>
+
+<div class="player">
+<h2>Player 2</h2>
+<p id="p2info"></p>
+<button onclick="choose(2,'shot')">Shot</button>
+<button onclick="choose(2,'laser')">Laser</button>
+<button onclick="choose(2,'mirror')">Mirror</button>
+</div>
+</div>
+
+<div id="result"></div>
+<div id="winner"></div>
+
+<script>
+let p1health=100, p2health=100;
+let p1mirror=2, p2mirror=2;
+let c1="", c2="";
+
+function update(){
+document.getElementById("p1info").innerHTML="Health: "+p1health+" | Mirrors: "+p1mirror;
+document.getElementById("p2info").innerHTML="Health: "+p2health+" | Mirrors: "+p2mirror;
+}
+
+function choose(p,choice){
+if(p==1) c1=choice;
+if(p==2) c2=choice;
+if(c1!="" && c2!="") resolve();
+}
+
+function resolve(){
+document.getElementById("winner").innerHTML="";
+let result="";
+
+if(c1=="shot" && c2=="laser"){
+p2health-=30;
+result="Shot beats Laser!";
+}
+else if(c2=="shot" && c1=="laser"){
+p1health-=30;
+result="Shot beats Laser!";
+}
+else if(c1=="mirror" && c2=="laser"){
+if(p1mirror>0){
+p1mirror--;
+result="Mirror broke!";
+}
+}
+else if(c2=="mirror" && c1=="laser"){
+if(p2mirror>0){
+p2mirror--;
+result="Mirror broke!";
+}
+}
+else{
+result="Nothing happened!";
+}
+
+if(p1health<=0){
+document.getElementById("winner").innerHTML="PLAYER 2 IS VICTORIOUS!";
+}
+if(p2health<=0){
+document.getElementById("winner").innerHTML="PLAYER 1 IS VICTORIOUS!";
+}
+
+document.getElementById("result").innerHTML=result;
+
+c1=""; c2="";
+update();
+}
+
+update();
+</script>
+
+</body>
+</html>
